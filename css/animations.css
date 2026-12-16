@@ -1,0 +1,9 @@
+#view > * { animation:rise .4s ease both; }
+@keyframes rise { from { opacity:0; transform:translateY(8px); } }
+.toast { animation:rise .3s ease both; }
+.celebrate { position:fixed; inset:0; z-index:60; pointer-events:none; display:grid; place-items:center; }
+.celebrate b { grid-area:1/1; width:104px; height:104px; border-radius:50%; display:grid; place-items:center; font-size:56px; color:#04120c; background:#2ee59d; box-shadow:0 0 70px #2ee59d; animation:pop 1.45s ease both; }
+.celebrate i { grid-area:1/1; width:10px; height:10px; border-radius:3px; background:hsl(var(--h) 95% 65%); animation:burst 1.2s ease-out both; }
+@keyframes pop { 0% { transform:scale(0); } 30% { transform:scale(1.15); } 45%,75% { transform:scale(1); opacity:1; } 100% { opacity:0; } }
+@keyframes burst { 0% { transform:rotate(var(--a)) translateY(0); } 100% { transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.2); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .celebrate i { display:none; } }

@@ -1,0 +1,24 @@
+@media (max-width:1100px) { .grid { grid-template-columns:repeat(2,1fr); } .span2 { grid-column:span 2; } }
+@media (max-width:860px) {
+  .sidebar { display:none; }
+  main { margin:0; padding:12px 12px calc(104px + env(safe-area-inset-bottom)); }
+  .topbar { justify-content:space-between; }
+  .brand.mobile { display:flex; padding:0; }
+  .grid { grid-template-columns:minmax(0,1fr); } .span2 { grid-column:auto; }
+  .hero { padding:18px; gap:10px; } .hero h1 { font-size:21px; } .slogan { font-size:12px; }
+  .count-box { min-width:96px; padding:9px; } .count-box b { font-size:34px; }
+  .bottom-nav { display:flex; position:fixed; z-index:30; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:7px; border-radius:23px;
+    background:rgba(9,15,42,.92); border:1px solid var(--line); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  .bottom-nav a, .bottom-nav button { flex:1; display:flex; flex-direction:column; align-items:center; gap:0; padding:6px 2px; border-radius:17px; color:var(--muted);
+    font:400 10px Vazirmatn,Tahoma; background:none; border:0; position:relative; min-width:0; cursor:pointer; }
+  .bottom-nav .active { color:var(--text); background:linear-gradient(135deg,rgba(47,123,255,.3),rgba(155,92,255,.3)); }
+  .bottom-nav em { position:absolute; top:2px; left:18%; }
+  .more-menu { display:grid; gap:4px; position:fixed; z-index:31; left:10px; bottom:calc(84px + env(safe-area-inset-bottom)); width:230px; padding:10px; border-radius:20px; background:#0b1233; border:1px solid var(--line); box-shadow:0 12px 40px #000a; }
+  .compare { grid-template-columns:1fr; }
+  .week-head, .cal-grid, .pick-grid { gap:4px; }
+  .cal { padding:9px; } .day { min-height:58px; border-radius:11px; } .day small { font-size:8px; }
+  .cal .week-head { font-size:8px; }
+  .exam-setup { padding:12px; } .pick { border-radius:10px; } .pick small { font-size:7px; }
+  .proposal { flex-direction:column; align-items:stretch; }
+  .ring-card { flex-direction:column; text-align:center; }
+}
