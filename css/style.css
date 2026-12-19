@@ -140,3 +140,8 @@ label.inline { display:flex; align-items:center; gap:10px; font-size:13px; margi
 .steps i { font-style:normal; min-width:42px; min-height:42px; padding:0 6px; display:grid; place-items:center; border-radius:13px; background:linear-gradient(135deg,var(--blue),var(--purple)); font-size:13px; font-weight:700; flex-shrink:0; }
 .demo { margin-top:12px; font-size:13px; }
 .task ol { list-style-type: persian; }
+
+.note-card pre, .pre { white-space:pre-wrap; word-break:break-word; font:400 14px/1.9 Vazirmatn,Tahoma; margin:8px 0; }
+.note-card pre { font-family:Vazirmatn,Consolas,monospace; background:rgba(5,8,22,.5); border-radius:12px; padding:10px 12px; unicode-bidi:plaintext; }
+.note-card.off { opacity:.55; } .note-card h4 { font-size:16px; } .note-card small { color:var(--cyan); }
+.inline-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }

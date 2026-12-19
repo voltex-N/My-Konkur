@@ -1,18 +1,25 @@
 /* لایه‌ی ذخیره‌سازی. تنها جایی که با LocalStorage کار می‌کند؛ برای Firebase/Supabase فقط adapter را عوض کنید. */
 window.NF = window.NF || {};
 NF.store = (() => {
-  const KEY = 'nasims-future:data', SAFE = 'nasims-future:safety', VERSION = 1;
+  const KEY = 'nasims-future:data', SAFE = 'nasims-future:safety', VERSION = 2;
   const adapter = {
     get: k => localStorage.getItem(k),
     set: (k, v) => localStorage.setItem(k, v)
   };
   const fresh = () => ({
     version: VERSION, config: NF.settings.defaults(), school: { days: [], confirmed: false },
-    units: {}, tasks: {}, incomplete: [], modules: null, generals: null, messages: null, tips: null,
+    units: {}, tasks: {}, incomplete: [], notes: { notes: [], reminders: [] }, modules: null, generals: null, messages: null, tips: null,
     review: null, pin: '1234', notif: { browser: false, lastDay: null }
   });
   // مهاجرت نسخه‌ها: برای نسخه‌ی n تابع n→n+1 را اینجا اضافه کنید
-  const migrations = {};
+  const migrations = {
+    // v2: الگوی پیش‌فرض هفته یک‌روزدرمیان شد. الگویی که امیر خودش عوض کرده باشد دست نمی‌خورد.
+    1: d => {
+      if (d.config && String(d.config.weekdays) === 'half,half,half,exam,full,full,full')
+        d.config.weekdays = NF.settings.defaults().weekdays;
+      return d;
+    }
+  };
   function migrate(d) {
     let v = d.version || 1;
     while (v < VERSION) { d = migrations[v](d); v++; }
@@ -36,6 +43,10 @@ NF.store = (() => {
     if (!obj(d.tasks)) errs.push('وضعیت کارها نامعتبر است.');
     if (!Array.isArray(d.incomplete) || d.incomplete.some(x => !obj(x) || !x.id || !x.taskId || !Number.isInteger(x.date))) errs.push('فهرست رفع نقص‌ها نامعتبر است.');
     if (!obj(d.school) || !Array.isArray(d.school.days)) errs.push('روزهای امتحان مدرسه نامعتبر است.');
+    if (d.notes != null) {
+      const ok = a => Array.isArray(a) && a.every(x => obj(x) && typeof x.id === 'string' && typeof x.text === 'string');
+      if (!obj(d.notes) || !ok(d.notes.notes) || !ok(d.notes.reminders)) errs.push('دفتر یادداشت نامعتبر است.');
+    }
     if (d.modules != null && (!Array.isArray(d.modules) || d.modules.length !== 85)) errs.push('فهرست پودمان‌ها باید ۸۵ مورد باشد.');
     if (d.generals != null && (!Array.isArray(d.generals) || d.generals.length !== 40)) errs.push('فهرست دروس عمومی باید ۴۰ مورد باشد.');
     for (const k of ['messages', 'tips'])

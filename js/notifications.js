@@ -14,6 +14,7 @@ NF.notify = (() => {
         out.push({ icon: '🟣', text: n === t ? 'امروز روز آزمون هفتگیه.' : n === t + 1 ? 'فردا آزمون هفتگی داری.' : 'پس‌فردا آزمون هفتگی داری.', href: '#calendar' }); break;
       }
     }
+    NF.notebook.reminders().forEach(r => out.push({ icon: '📌', kind: 'reminder', text: r.text, href: '#notebook' }));
     const left = P.konkur - t;
     if (left > 0) out.push({ icon: '⏳', text: `${fa(left)} روز تا کنکور (${d.long(P.konkur)}).`, href: '#calendar' });
     else if (left === 0) out.push({ icon: '🌟', text: 'امروز روز کنکوره. آروم باش نسیم، تو آماده‌ای.', href: '#dashboard' });
@@ -38,7 +39,7 @@ NF.notify = (() => {
   async function daily() {
     const n = NF.store.data.notif, t = NF.date.today();
     if (!n.browser || n.lastDay === t || NF.store.previewDate != null) return;
-    const list = items();
+    const list = items().filter(x => x.kind !== 'reminder');
     if (list.length && await show('مسیر آینده نسیم', list.map(x => x.text).join('\n'))) { n.lastDay = t; NF.store.save(); }
   }
   return { items, enable, daily, show };

@@ -11,7 +11,7 @@ NF.app = (() => {
 
   const ROUTES = [
     ['dashboard', 'داشبورد', '🏠', dashboard], ['calendar', 'تقویم', '🗓️', el => NF.calendar.render(el)],
-    ['plan', 'برنامه مطالعاتی', '🧭', planPage], ['generals', 'دروس عمومی', '📖', generalsPage],
+    ['plan', 'برنامه مطالعاتی', '🧭', planPage], ['generals', 'دروس عمومی', '📖', generalsPage], ['notebook', 'دفتر یادداشت', '📒', el => NF.notebook.render(el)],
     ['incomplete', 'رفع نقص‌ها', '🩹', incompletePage], ['stats', 'آمار و پیشرفت', '📊', el => NF.progress.render(el)],
     ['messages', 'پیام‌های روزانه', '💌', el => NF.messages.render(el)], ['guide', 'راهنمای مسیر من', '💡', el => NF.guide.render(el)],
     ['admin', 'تنظیمات امیر', '⚙️', el => NF.admin.render(el)]
@@ -116,6 +116,7 @@ NF.app = (() => {
         <section class="card msg"><h3>💌 پیام امروز از امیر</h3><p>${esc(NF.messages.forDay(t))}</p></section>
         <section class="card msg"><h3>💡 نکته امروز برای مطالعه بهتر</h3><p>${esc(NF.tips.forDay(t))}</p></section>
         <section class="card"><h3>🩹 کارهای ناقص</h3>${open.length ? `<ul class="list">${open.slice(0, 4).map(r => `<li class="row red">${esc(NF.tasks.title(recTask(r)))} <small>${d.short(r.date)}</small></li>`).join('')}</ul><a class="btn" href="#incomplete">مشاهده‌ی همه</a>` : '<p class="muted">هیچ نقصی باز نیست. عالی!</p>'}</section>
+        ${NF.notebook.reminders().length ? `<section class="card"><h3>📌 یادآوری‌ها</h3><ul class="list">${NF.notebook.reminders().slice(0, 4).map(r => `<li class="row orange"><span dir="auto" class="pre">${esc(r.text)}</span></li>`).join('')}</ul><a class="btn" href="#notebook">دفتر یادداشت</a></section>` : ''}
         ${miss.length ? `<section class="card span2"><h3>روزهای قبل که هنوز ثبت نشدن (${fa(miss.length)})</h3><p class="muted">اگه خوندی تیک بزن، اگه نه «ناقص» بزن تا بره توی رفع نقص‌ها.</p><ul class="list">${miss.slice(0, 8).map(([n, k]) => `<li class="row"><span>${d.short(n)} · ${esc(NF.tasks.title(k))}</span><button class="btn" data-open="${n}">ثبت</button></li>`).join('')}</ul></section>` : ''}
       </div>`;
     const slot = el.querySelector('#exam-inline'); if (slot) NF.examPeriod.render(slot);
@@ -208,7 +209,7 @@ NF.app = (() => {
     let last = d.today();
     const tick = () => { if (d.today() !== last) { last = d.today(); replan(); render(); NF.notify.daily(); } };
     setInterval(tick, 60000); document.addEventListener('visibilitychange', tick);
-    render();
+    render(); NF.notebook.onOpen();
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => NF.notify.daily()).catch(() => {});
     else NF.notify.daily();
   }
